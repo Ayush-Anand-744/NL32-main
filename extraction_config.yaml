@@ -1,0 +1,81 @@
+# ============================================================
+#  NL-32 Extraction Pipeline Configuration
+#  Edit this file before running: python3 pipeline.py
+#                              or: python3 nl32_extractor.py
+# ============================================================
+
+# Full path to the folder containing FY* subfolders
+base_path: "C:\\Users\\ayush\\Downloads\\downloaders-main\\downloaders-main\\outputs"
+
+# Fiscal years to process — list one or more
+fiscal_years:
+  # - FY2025
+  - FY26
+
+quarters: [Q1, Q2, Q3]
+ # - Q1
+ # - Q2
+ # - Q3
+
+# Full path to the master Excel output file
+master_sheet_path: "C:\\Users\\ayush\\Downloads\\downloaders-main\\downloaders-main\\outputs\\NL32_Master.xlsx"
+
+# Full path to the processed log file (.json)
+# Do NOT delete this file between runs — it enables incremental extraction.
+processed_log_path: "C:\\Users\\ayush\\Downloads\\downloaders-main\\downloaders-main\\outputs\\.nl32_processed_log.json"
+
+# Full path to the manifest CSV file (auto-generated during scan phase)
+manifest_csv_path: "C:\\Users\\ayush\\Downloads\\downloaders-main\\downloaders-main\\outputs\\NL32_manifest.csv"
+
+# Full path to the organised PDF output root (optional, used by organise command)
+organised_output_root: "C:\\Users\\ayush\\Downloads\\downloaders-main\\downloaders-main\\outputs\\organised"
+
+# How to handle consolidated PDFs
+# 'dynamic' = scan using keyword detection to find the NL-32 section
+# 'skip'    = ignore all consolidated PDFs entirely
+consolidated_mode: dynamic
+
+# ============================================================
+#  YEAR SELECTION
+# ============================================================
+# 'both'    = current year + previous year columns
+# 'current' = current year only
+year_selection: both
+
+# ============================================================
+#  KEYWORD DETECTION  (used in dynamic mode)
+# ============================================================
+
+nl32_keywords:
+  - "NL-32"
+  - "NL32"
+  - "DOWNGRADED"
+  - "STATEMENT OF DOWNGRADED"
+  - "INSTRUMENT"
+  - "RATING"
+  - "DURING THE QUARTER"
+  - "AS ON DATE"
+  - "ORIGINAL GRADE"
+  - "CURRENT GRADE"
+
+# Minimum number of keywords that must match on a page for it to be
+# considered the start of the NL-32 section.
+nl32_keyword_min_matches: 4
+
+# ============================================================
+#  PER-COMPANY PAGE OVERRIDES  (optional)
+# ============================================================
+#
+# Use when dynamic detection fails for a specific company.
+# Pages are 1-indexed, both start and end are inclusive.
+#
+# Example:
+#   nl32_page_overrides:
+#     newindia:
+#       start: 7
+#       end: 7
+#
+nl32_page_overrides:
+  # newindia:
+  #   start: 7
+  #   end: 7
